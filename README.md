@@ -4,6 +4,28 @@ API de estoque em Python com FastAPI, SQLAlchemy e PostgreSQL. Quando duas compr
 
 [Testes no GitHub Actions](https://github.com/TrabalhoGh/inventory-manager/actions)
 
+## A última unidade em disputa
+
+Imagine um teclado com **1 unidade** disponível. Dois pedidos de uma unidade chegam juntos.
+
+```mermaid
+flowchart TD
+    Stock["Teclado · 1 unidade"] --> Race["Dois pedidos simultâneos"]
+    Race --> Accepted["Uma compra registrada · HTTP 201"]
+    Race --> Rejected["Outro pedido rejeitado · HTTP 409"]
+    Accepted --> End["Estoque final · 0 unidades · 1 compra"]
+    Rejected --> End
+```
+
+| Ação | Resposta da API | Estoque |
+| --- | --- | ---: |
+| Cadastrar o teclado | Produto criado | 1 |
+| Comprar a última unidade | `201` · compra registrada | 0 |
+| Tentar outra compra | `409` · estoque insuficiente | 0 |
+| Fazer uma reposição de duas unidades | Reposição confirmada | 2 |
+
+[Executar localmente](#executar-no-windows) · [Reproduzir a compra](#demonstrar-a-compra) · [Ver os testes](#rodar-os-testes)
+
 ## Executar no Windows
 
 Instale Python 3.14 e abra o PowerShell na pasta do projeto.
